@@ -27,6 +27,7 @@ registry_status: none
 sdg_alignment: [13]
 sector: other
 guardian_version_min: "3.8.0"
+hedera_timestamp: "1796915972.449717432"
 resources:
   - type: tool
     label: "GS4GG Methodology Tool 06 - Common Practice Analysis V1.0, published 22/12/2025"

@@ -28,6 +28,7 @@ registry_status: none
 sdg_alignment: [13]
 sector: energy
 guardian_version_min: "3.8.0"
+hedera_timestamp: "1796915997.104326849"
 resources:
   - type: tool
     label: "GS4GG Methodology Tool 07 - Digital Stove Monitoring, Analysis and Reporting Tool (D-SMART) V1.0, published 05/05/2026"

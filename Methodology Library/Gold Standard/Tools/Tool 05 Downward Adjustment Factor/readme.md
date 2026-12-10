@@ -2,7 +2,7 @@
 
 Guardian tool for **GS4GG PAA MT400-05, "Downward Adjustment Factor Determination", Version 1.0** (published 22/12/2025).
 
-Status: **candidate**. The bundle passes Guardian's tool validator and its calculation is verified against hand calculations and an independent implementation. It has not yet been published to a Hedera network, so it has no message identifier that a policy could reference.
+Status: **candidate**. The bundle passes Guardian's tool validator and its calculation is verified against hand calculations and an independent implementation. It is published on Hedera testnet; the message timestamp a policy can reference is given under [Using the tool in a policy](#using-the-tool-in-a-policy).
 
 ## What is in this folder
 
@@ -59,6 +59,10 @@ The host country is chosen from the 199 countries of Table 3, spelled as in the 
 
 ## Using the tool in a policy
 
+<!-- publication:begin -->
+The tool is published on Hedera testnet as version 1.0.0: message timestamp `1796915948.256324104`, tool topic `0.0.11820997`. To import that publication, choose *Tools → Import → From IPFS* and enter the timestamp.
+<!-- publication:end -->
+
 1. Import and publish the tool as a Standard Registry. Guardian assigns it a message identifier.
 2. In the parent policy schema, add a field of type "Tool 05 Downward Adjustment Factor".
 3. In the policy, add a tool block that references the published tool, bind its `Role` variable, and wire it between the block that saves the submitted document and the parent calculation: `RunEvent → input_tool_05_daf`, `output_tool_05_daf → RunEvent`.
@@ -85,7 +89,6 @@ The RECH v5.0 policy in this library does not embed this document. RECH takes th
 - **Table 3 is implemented as printed.** The default of the Russian Federation is printed as 2.56% although its ambition floor is 3.45%; Step 7 would give 3.45%. Guyana, which has declared net zero achieved, has the default of 1.25% like the other countries with that status, while its ambition floor column holds 2.56%. For eight countries the basis column reads "Ambition Floor" although the country DAF is not lower. The printed default values are used in every case.
 - **Selection of the comparison group.** Annex 01 selects the comparison countries from development tier, economic structure and climate vulnerability. This is done before entry; the tool takes the selected countries.
 - **Values after 2030.** They need a new version of this tool.
-- **Not yet published.** A policy can reference the tool only after publication.
 
 ## References
 

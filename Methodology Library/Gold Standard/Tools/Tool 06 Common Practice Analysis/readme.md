@@ -2,7 +2,7 @@
 
 Guardian tool for **GS4GG PAA MT400-06, "Common Practice Analysis", Version 1.0** (published 22/12/2025).
 
-Status: **candidate**. The bundle passes Guardian's tool validator and its calculation is verified against hand calculations and an independent implementation. It has not yet been published to a Hedera network, so it has no message identifier that a policy could reference.
+Status: **candidate**. The bundle passes Guardian's tool validator and its calculation is verified against hand calculations and an independent implementation. It is published on Hedera testnet; the message timestamp a policy can reference is given under [Using the tool in a policy](#using-the-tool-in-a-policy).
 
 ## What is in this folder
 
@@ -65,6 +65,10 @@ tool  (input event: input_tool_06_common_practice, output event: output_tool_06_
 
 ## Using the tool in a policy
 
+<!-- publication:begin -->
+The tool is published on Hedera testnet as version 1.0.0: message timestamp `1796915972.449717432`, tool topic `0.0.11821002`. To import that publication, choose *Tools → Import → From IPFS* and enter the timestamp.
+<!-- publication:end -->
+
 1. Import and publish the tool as a Standard Registry. Guardian assigns it a message identifier.
 2. In the parent policy schema, add a field of type "Tool 06 Common Practice Analysis".
 3. In the policy, add a tool block that references the published tool, bind its `Role` variable, and wire it between the block that saves the submitted document and the parent calculation: `RunEvent → input_tool_06_common_practice`, `output_tool_06_common_practice → RunEvent`.
@@ -89,7 +93,6 @@ The RECH v5.0 policy in this library embeds the same schemas and the same calcul
 
 - **Requirements for methodologies (Section 7).** Defining the target market, building the Attribute Matrix and classifying the technology into a maturity category are judgements made before entry. The tool records them and calculates from their results.
 - **Age of the data** is counted in calendar years: year of submission minus year of the data.
-- **Not yet published.** A policy can reference the tool only after publication.
 
 ## References
 

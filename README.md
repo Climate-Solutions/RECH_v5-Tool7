@@ -7,7 +7,7 @@ A [Hedera Guardian](https://github.com/hashgraph/guardian) policy and three tool
 - **Methodology Tool 06 – Common Practice Analysis V1.0**, GS4GG PAA MT400-06, published 22/12/2025: a Guardian **tool**, also embedded in the policy.
 - **Methodology Tool 07 – Digital Stove Monitoring, Analysis and Reporting Tool (D-SMART) V1.0**, GS4GG PAA MT400-07, published 05/05/2026: a Guardian **tool**, also embedded in the policy.
 
-Status: **candidate**. All four pass Guardian's validators and were run on Guardian 3.8.0 with a local Hedera network. They are not yet published on a public Hedera network. This is an independent implementation by Climate Solutions, not a Gold Standard publication.
+Status: **candidate**. All four pass Guardian's validators and were run on Guardian 3.8.0 with a local Hedera network. They are published on Hedera testnet as version 1.0.0, with these message timestamps: policy `1796916038.796129083`, Tool 05 `1796915948.256324104`, Tool 06 `1796915972.449717432`, Tool 07 `1796915997.104326849`. They are not on mainnet. This is an independent implementation by Climate Solutions, not a Gold Standard publication.
 
 ## What is here
 

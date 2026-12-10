@@ -27,6 +27,7 @@ registry_status: none
 sdg_alignment: [13]
 sector: other
 guardian_version_min: "3.8.0"
+hedera_timestamp: "1796915948.256324104"
 resources:
   - type: tool
     label: "GS4GG Methodology Tool 05 - Downward Adjustment Factor Determination V1.0, published 22/12/2025"

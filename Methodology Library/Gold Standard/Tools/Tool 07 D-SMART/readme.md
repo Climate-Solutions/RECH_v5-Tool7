@@ -2,7 +2,7 @@
 
 Guardian tool for **GS4GG PAA MT400-07, "Tool 7: Digital Stove Monitoring, Analysis and Reporting Tool (D-SMART)", Version 1.0** (published 05/05/2026).
 
-Status: **candidate**. The bundle passes Guardian's tool validator and its calculation is verified against hand calculations and an independent implementation. It has not yet been published to a Hedera network, so it has no message identifier that a policy could reference.
+Status: **candidate**. The bundle passes Guardian's tool validator and its calculation is verified against hand calculations and an independent implementation. It is published on Hedera testnet; the message timestamp a policy can reference is given under [Using the tool in a policy](#using-the-tool-in-a-policy).
 
 ## What is in this folder
 
@@ -67,6 +67,10 @@ Each household is entered with its Standard Adult Meals (or meal attendance) and
 
 ## Using the tool in a policy
 
+<!-- publication:begin -->
+The tool is published on Hedera testnet as version 1.0.0: message timestamp `1796915997.104326849`, tool topic `0.0.11821006`. To import that publication, choose *Tools → Import → From IPFS* and enter the timestamp.
+<!-- publication:end -->
+
 1. Import and publish the tool as a Standard Registry. Guardian assigns it a message identifier.
 2. In the parent policy schema, add a field of type "Tool 07 D-SMART".
 3. In the policy, add a tool block that references the published tool, bind its `Role` variable, and wire it between the block that saves the submitted document and the parent calculation: `RunEvent → input_tool_07_dsmart`, `output_tool_07_dsmart → RunEvent`.
@@ -91,7 +95,6 @@ The RECH v5.0 policy in this library embeds the same schemas and the same calcul
 
 - **Raw traces are processed before submission.** The running-median filter, drop detection, event matching and orphan-event classification of Annex B.7 act on per-minute scale and sensor data. The tool starts from household-level results and records the declarations needed to audit that processing.
 - **Methodology interpretation.** Where the tool text is open (SAM_avg,p, how the 90/10 rule is applied to several fuels, the bounds, seasons, fuel provided to households), what is implemented follows the decisions of the methodology developer and is described in the comments of the calculation script (`calculation/`).
-- **Not yet published.** A policy can reference the tool only after publication.
 
 ## References
 

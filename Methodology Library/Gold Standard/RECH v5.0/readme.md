@@ -2,7 +2,7 @@
 
 Guardian policy for the Gold Standard for the Global Goals methodology **GS4GG PAA M400-08, "Reduced Emissions from Cooking and Heating (RECH)", Version 5.0** (published 05/05/2026; formerly TPDDTEC), with three Gold Standard methodology tools built in: **Tool 05 – Downward Adjustment Factor Determination** (MT400-05, V1.0), **Tool 06 – Common Practice Analysis** (MT400-06, V1.0) and the optional **Tool 07 – D-SMART** (MT400-07, V1.0).
 
-Status: **candidate**. The bundle passes Guardian's policy validator, its calculations are verified against three independent implementations, and the whole workflow has been run in Guardian 3.8.0 on a local Hedera network, as a dry run and as a published policy, and checked in the web interface. It has not yet been published on Hedera testnet or mainnet. See [Verification](#verification) and [Known limitations](#known-limitations).
+Status: **candidate**. The bundle passes Guardian's policy validator, its calculations are verified against three independent implementations, and the whole workflow has been run in Guardian 3.8.0 on a local Hedera network, as a dry run and as a published policy, and checked in the web interface. It is published on Hedera testnet (see [Importing the policy](#importing-the-policy)), not on mainnet. See [Verification](#verification) and [Known limitations](#known-limitations).
 
 ## Contents
 
@@ -188,6 +188,10 @@ flowchart TD
 2. *Policies → Import → From file*, select `RECH-v5.0.policy`.
 3. Open the policy, choose *Dry Run* to try it with virtual users, or *Publish*.
 
+<!-- publication:begin -->
+The policy is published on Hedera testnet as version 1.0.0: message timestamp `1796916038.796129083`, policy topic `0.0.11821010`. To import that publication, choose *Policies → Import → From IPFS* and enter the timestamp.
+<!-- publication:end -->
+
 The policy needs Guardian 3.8.0 or later. It has no external tool dependencies: it carries the table and rules of Tool 05 and the schemas and calculations of Tools 06 and 07.
 
 On a published policy the Standard Registry assigns the policy to each user (*Policies → Users*). Before the first issuance the Project Proponent associates the GSVER token with its account (*Tokens → Associate*) and the Standard Registry grants KYC for it.
@@ -277,7 +281,7 @@ All numbers are invented to exercise the calculation paths. Each case names a ho
 
 ## Known limitations
 
-- **Not yet on a public Hedera network.** The policy was run in Guardian 3.8.0 on a local network. Documents were submitted through the REST API; the web interface was used to check forms, grids, the document view, the issuance dialog and the trust chain. Filling in a complete form by hand, revocation and the comment roles were not exercised.
+- **On testnet, not on mainnet.** The policy was run in Guardian 3.8.0 on a local network and is published on Hedera testnet. Documents were submitted through the REST API; the web interface was used to check forms, grids, the document view, the issuance dialog and the trust chain. Filling in a complete form by hand, revocation and the comment roles were not exercised.
 - **Totals are shown under *Other details*.** Guardian names a section of a document after the sub-schema that ends it and puts the remaining fields under *Other details*. The calculated totals, notes and errors are such fields, because a calculation script cannot create a sub-document. The results of each vintage are in the section *Vintage years*.
 - **One row per vintage has to be added by hand.** The report needs a vintage row, and each scenario pair a data row, for every calendar year of the monitoring period; a script cannot add rows. A missing row is reported as a blocking error.
 - **Verification by the design document's VVB.** A monitoring report is verified by the VVB assigned to the design document; it cannot be assigned to another VVB.

@@ -33,6 +33,7 @@ registry_status: none
 sdg_alignment: [13]
 sector: energy
 guardian_version_min: "3.8.0"
+hedera_timestamp: "1796916038.796129083"
 roles:
   - Project_Proponent
   - VVB
